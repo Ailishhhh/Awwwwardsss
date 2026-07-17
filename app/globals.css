@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --void: #0a0a0c;
+  --void-deep: #070708;
+  --concrete-900: #141416;
+  --concrete-700: #26262a;
+  --concrete-500: #4a4a50;
+  --concrete-300: #6e6e76;
+  --bone: #eae6dd;
+  --bone-dim: #b8b4ac;
+  --raw: #d8d2c6;
+  --skin-shadow: #8a7b6e;
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-veil: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-weight: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-statement: "Neue Haas Grotesk Display", "Helvetica Now Display", "Söhne", Inter, system-ui, sans-serif;
+  --font-editorial: "Canela", "Reckless", "Times New Roman", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--void); color-scheme: dark; }
+body { margin: 0; background: var(--void); color: var(--bone); font-family: var(--font-statement); }
