@@ -19,6 +19,7 @@ type CartContextValue = {
   addItem: (slug: string, size: string) => void;
   removeItem: (slug: string, size: string) => void;
   updateQuantity: (slug: string, size: string, quantity: number) => void;
+  clearCart: () => void;
   openBag: () => void;
   closeBag: () => void;
 };
@@ -93,6 +94,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       addItem,
       removeItem,
       updateQuantity,
+      clearCart: () => setLines([]),
       openBag: () => setIsOpen(true),
       closeBag: () => setIsOpen(false),
     }),

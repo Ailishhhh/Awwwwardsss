@@ -4,12 +4,21 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Minus, Plus, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/components/providers/cart-provider";
 
 export function BagDrawer() {
   const { isOpen, closeBag, lines, count, total, removeItem, updateQuantity } = useCart();
   const panelRef = useRef<HTMLElement>(null);
+  const [desktop, setDesktop] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 768px)");
+    const update = () => setDesktop(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -56,9 +65,9 @@ export function BagDrawer() {
             aria-modal="true"
             aria-labelledby="bag-title"
             className="absolute bottom-0 right-0 flex max-h-[92svh] w-full flex-col border-t border-concrete-700 bg-void-deep md:bottom-auto md:top-0 md:h-full md:max-h-none md:max-w-[560px] md:border-l md:border-t-0"
-            initial={{ y: "100%", x: 0 }}
+            initial={{ y: desktop ? 0 : "100%", x: desktop ? "100%" : 0 }}
             animate={{ y: 0, x: 0 }}
-            exit={{ y: "100%", x: 0 }}
+            exit={{ y: desktop ? 0 : "100%", x: desktop ? "100%" : 0 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="flex items-start justify-between border-b border-concrete-700 px-5 py-8 md:px-12 md:py-12">
