@@ -23,6 +23,8 @@ export function BagDrawer() {
   useEffect(() => {
     if (!isOpen) return;
     const previous = document.activeElement as HTMLElement | null;
+    const shell = document.getElementById("site-shell");
+    shell?.setAttribute("inert", "");
     document.body.style.overflow = "hidden";
     const timer = window.setTimeout(() => panelRef.current?.querySelector<HTMLElement>("button")?.focus(), 150);
     function keydown(event: KeyboardEvent) {
@@ -42,6 +44,7 @@ export function BagDrawer() {
     return () => {
       window.clearTimeout(timer);
       document.body.style.overflow = "";
+      shell?.removeAttribute("inert");
       document.removeEventListener("keydown", keydown);
       previous?.focus();
     };
@@ -110,7 +113,7 @@ export function BagDrawer() {
                     <p className="label-micro text-bone-dim">Total</p>
                     <p className="text-3xl tracking-[-0.02em]" aria-live="polite">£{total.toLocaleString("en-GB")}</p>
                   </div>
-                  <p className="label-micro mt-3 text-bone-dim/60">Delivery is arranged in the Passage</p>
+                  <p className="label-micro mt-3 text-bone-dim/80">Delivery is arranged in the Passage</p>
                   <Link href="/checkout" onClick={closeBag} className="invitation-button mt-10 flex w-full items-center justify-center" data-cursor="REVIEW">Review the Bag</Link>
                   <button type="button" onClick={closeBag} className="label-micro focus-ring mt-6 w-full text-center text-bone-dim">Keep looking</button>
                 </div>

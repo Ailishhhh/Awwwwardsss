@@ -322,9 +322,9 @@ select:focus-visible {
 }
 
 @media (pointer: fine) {
-  .custom-cursor { display: flex; }
-  a,
-  button { cursor: none; }
+  .cursor-enhanced .custom-cursor { display: flex; }
+  .cursor-enhanced a,
+  .cursor-enhanced button { cursor: none; }
 }
 
 @media (min-width: 1680px) {

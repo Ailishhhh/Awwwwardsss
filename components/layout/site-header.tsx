@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useCart } from "@/components/providers/cart-provider";
 import { SearchDialog } from "@/components/search/search-dialog";
 
@@ -21,6 +21,7 @@ export function SiteHeader() {
   const [visible, setVisible] = useState(true);
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   const closeSearch = useCallback(() => setSearchOpen(false), []);
 
@@ -43,8 +44,30 @@ export function SiteHeader() {
 
   useEffect(() => setMenuOpen(false), [pathname]);
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    if (!menuOpen) return;
+    const previous = document.activeElement as HTMLElement | null;
+    document.body.style.overflow = "hidden";
+    const timer = window.setTimeout(() => menuRef.current?.querySelector<HTMLElement>("button")?.focus(), 100);
+    function keydown(event: KeyboardEvent) {
+      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key !== "Tab" || !menuRef.current) return;
+      const items = Array.from(menuRef.current.querySelectorAll<HTMLElement>("a, button"));
+      if (!items.length) return;
+      if (event.shiftKey && document.activeElement === items[0]) {
+        event.preventDefault();
+        items.at(-1)?.focus();
+      } else if (!event.shiftKey && document.activeElement === items.at(-1)) {
+        event.preventDefault();
+        items[0].focus();
+      }
+    }
+    document.addEventListener("keydown", keydown);
+    return () => {
+      window.clearTimeout(timer);
+      document.body.style.overflow = "";
+      document.removeEventListener("keydown", keydown);
+      previous?.focus();
+    };
   }, [menuOpen]);
 
   return (
@@ -58,12 +81,12 @@ export function SiteHeader() {
         <nav aria-label="Primary" className="page-gutter relative mx-auto flex h-full max-w-content items-center justify-between">
           <div className="pointer-events-auto hidden items-center gap-7 xl:flex">
             {nav.map(([label, href]) => (
-              <Link key={href} href={href} className={`nav-link focus-ring ${pathname.startsWith(href) ? "text-bone" : "text-bone-dim"}`}>{label}</Link>
+              <Link key={href} href={href} aria-current={pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined} className={`nav-link focus-ring ${pathname.startsWith(href) ? "text-bone" : "text-bone-dim"}`}>{label}</Link>
             ))}
           </div>
-          <Link href="/" aria-label="INFINITE AURA entrance" className="pointer-events-auto absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-[12px] tracking-[0.38em] text-bone focus-ring md:text-[13px]">INFINITE AURA</Link>
+          <Link href="/" aria-label="INFINITE AURA entrance" className="pointer-events-auto whitespace-nowrap text-[11px] tracking-[0.3em] text-bone focus-ring md:absolute md:left-1/2 md:-translate-x-1/2 md:text-[13px] md:tracking-[0.38em]">INFINITE AURA</Link>
           <div className="pointer-events-auto ml-auto flex items-center gap-5 md:gap-7">
-            <button type="button" onClick={() => setSearchOpen(true)} className="search-mark focus-ring" aria-label="Search"><span aria-hidden="true" /></button>
+            <button type="button" onClick={() => setSearchOpen(true)} className="search-mark focus-ring hidden md:grid" aria-label="Search"><span aria-hidden="true" /></button>
             <button type="button" onClick={openBag} className="nav-link focus-ring min-w-6" aria-label={`The Bag, ${count} ${count === 1 ? "piece" : "pieces"}`} data-cursor="BAG">{count}</button>
             <button type="button" onClick={() => setMenuOpen(true)} className="nav-link focus-ring xl:hidden" aria-expanded={menuOpen} aria-controls="mobile-menu">Menu</button>
           </div>
@@ -72,7 +95,7 @@ export function SiteHeader() {
 
       <AnimatePresence>
         {menuOpen ? (
-          <motion.div id="mobile-menu" className="fixed inset-0 z-[70] flex flex-col bg-void-deep px-5 py-8" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+          <motion.div ref={menuRef} id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation" className="fixed inset-0 z-[70] flex flex-col bg-void-deep px-5 py-8" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <div className="flex items-center justify-between">
               <p className="text-[12px] tracking-[0.38em]">INFINITE AURA</p>
               <button type="button" onClick={() => setMenuOpen(false)} className="focus-ring flex size-11 items-center justify-center" aria-label="Close menu"><X size={18} strokeWidth={1} /></button>
@@ -84,7 +107,10 @@ export function SiteHeader() {
                 </motion.div>
               ))}
             </nav>
-            <p className="label-micro text-bone-dim">Dress Different. Wear Aura.</p>
+            <div className="flex items-end justify-between gap-8">
+              <p className="label-micro text-bone-dim">Dress Different. Wear Aura.</p>
+              <Link href="/search" className="nav-link focus-ring">Search</Link>
+            </div>
           </motion.div>
         ) : null}
       </AnimatePresence>

@@ -18,7 +18,7 @@ export function ImageFrame({ src, alt, priority = false, className = "", imageCl
         fill
         priority={priority}
         sizes={sizes}
-        quality={86}
+        quality={82}
         className={`object-cover grayscale-[35%] transition-transform duration-[1400ms] ease-settle ${imageClassName}`}
       />
       <div className="image-vignette" aria-hidden="true" />

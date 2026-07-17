@@ -35,7 +35,21 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved) setLines(JSON.parse(saved) as CartLine[]);
+      if (saved) {
+        const parsed: unknown = JSON.parse(saved);
+        if (!Array.isArray(parsed)) throw new Error("Invalid Bag state");
+        const safeLines = parsed.flatMap((value): CartLine[] => {
+          if (!value || typeof value !== "object") return [];
+          const candidate = value as Partial<CartLine>;
+          const product = typeof candidate.slug === "string" ? getProduct(candidate.slug) : undefined;
+          if (!product || typeof candidate.size !== "string" || !product.sizes.includes(candidate.size)) return [];
+          const quantity = typeof candidate.quantity === "number" && Number.isFinite(candidate.quantity)
+            ? Math.min(20, Math.max(1, Math.floor(candidate.quantity)))
+            : 1;
+          return [{ slug: product.slug, size: candidate.size, quantity }];
+        });
+        setLines(safeLines);
+      }
     } catch {
       window.localStorage.removeItem(STORAGE_KEY);
     } finally {
@@ -44,7 +58,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (hydrated) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(lines));
+    if (!hydrated) return;
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(lines));
+    } catch {
+      // The Bag remains usable in memory when storage is unavailable.
+    }
   }, [hydrated, lines]);
 
   const addItem = useCallback((slug: string, size: string) => {
@@ -69,8 +88,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       setLines((current) => current.filter((line) => line.slug !== slug || line.size !== size));
       return;
     }
+    const safeQuantity = Math.min(20, Math.floor(quantity));
     setLines((current) =>
-      current.map((line) => (line.slug === slug && line.size === size ? { ...line, quantity } : line)),
+      current.map((line) => (line.slug === slug && line.size === size ? { ...line, quantity: safeQuantity } : line)),
     );
   }, []);
 

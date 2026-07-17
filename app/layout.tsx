@@ -6,10 +6,11 @@ import { BagDrawer } from "@/components/commerce/bag-drawer";
 import { PageTransition } from "@/components/motion/page-transition";
 import { CustomCursor } from "@/components/ui/custom-cursor";
 import { Grain } from "@/components/ui/grain";
+import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://infiniteaura.example"),
+  metadataBase: new URL(siteConfig.url),
   title: { default: "INFINITE AURA", template: "%s — INFINITE AURA" },
   description: "Dress Different. Wear Aura. Heavy silhouettes made for taking up space.",
   applicationName: "INFINITE AURA",
@@ -42,13 +43,27 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className="dark">
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: "INFINITE AURA",
+              url: siteConfig.url,
+              slogan: "Dress Different. Wear Aura.",
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
         <a href="#main-content" className="skip-link">Skip to content</a>
         <AppProviders>
-          <SiteHeader />
-          <PageTransition>
-            {children}
-            <SiteFooter />
-          </PageTransition>
+          <div id="site-shell">
+            <SiteHeader />
+            <PageTransition>
+              {children}
+              <SiteFooter />
+            </PageTransition>
+          </div>
           <BagDrawer />
           <CustomCursor />
           <Grain />

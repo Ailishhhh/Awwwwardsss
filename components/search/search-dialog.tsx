@@ -20,6 +20,17 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") onClose();
+      if ((event.key === "ArrowDown" || event.key === "ArrowUp") && dialogRef.current) {
+        const results = Array.from(dialogRef.current.querySelectorAll<HTMLElement>("[data-search-result]"));
+        if (results.length) {
+          const current = results.indexOf(document.activeElement as HTMLElement);
+          const next = event.key === "ArrowDown"
+            ? Math.min(results.length - 1, current + 1)
+            : current <= 0 ? results.length - 1 : current - 1;
+          event.preventDefault();
+          results[next]?.focus();
+        }
+      }
       if (event.key !== "Tab" || !dialogRef.current) return;
       const focusable = Array.from(
         dialogRef.current.querySelectorAll<HTMLElement>('a, button, input, [tabindex]:not([tabindex="-1"])'),
@@ -109,6 +120,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                         {roomResults.map((room) => (
                           <Link
                             key={room.slug}
+                            data-search-result
                             href={`/collections/${room.slug}`}
                             onClick={onClose}
                             data-cursor="ENTER"
@@ -128,6 +140,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                         {pieceResults.map((piece) => (
                           <Link
                             key={piece.slug}
+                            data-search-result
                             href={`/pieces/${piece.slug}`}
                             onClick={onClose}
                             data-cursor="VIEW"

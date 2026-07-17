@@ -4,6 +4,7 @@ import { Reveal, MaskedLine } from "@/components/motion/reveal";
 import { ImageFrame } from "@/components/ui/image-frame";
 import { SectionLabel } from "@/components/ui/section-label";
 import { collections, worldImages } from "@/lib/site-data";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Visit",
@@ -40,7 +41,7 @@ export default function VisitPage() {
           <h2 id="concierge-title" className="text-statement mt-8">A person will receive you.</h2>
           <p className="text-body mx-auto mt-7 max-w-prose text-bone-dim">For a question about a piece, a visit, or something that needs more care than a form can offer.</p>
           <div className="mt-12"><ConciergeForm /></div>
-          <a href="mailto:concierge@infiniteaura.example" className="label-micro focus-ring mt-8 inline-block text-bone-dim">concierge@infiniteaura.example</a>
+          {siteConfig.conciergeEmail ? <a href={`mailto:${siteConfig.conciergeEmail}`} className="label-micro focus-ring mt-8 inline-block text-bone-dim">{siteConfig.conciergeEmail}</a> : null}
         </Reveal>
       </section>
 
@@ -55,9 +56,9 @@ export default function VisitPage() {
 
       <section aria-labelledby="practical-title" className="border-t border-concrete-700/60 py-32">
         <div className="page-gutter mx-auto grid max-w-content gap-16 md:grid-cols-3">
-          <div><h2 id="practical-title" className="label-micro text-bone-dim">The address</h2><address className="mt-6 not-italic leading-relaxed">24 Quiet Street<br />London W1<br />United Kingdom</address></div>
+          <div><h2 id="practical-title" className="label-micro text-bone-dim">The address</h2><address className="mt-6 max-w-xs not-italic leading-relaxed">{siteConfig.storeAddress ?? "London · Private address shared with confirmed appointments"}</address></div>
           <div><h3 className="label-micro text-bone-dim">Hours</h3><p className="mt-6 leading-relaxed">Tuesday–Saturday<br />11:00–19:00<br />By appointment</p></div>
-          <div><h3 className="label-micro text-bone-dim">The way in</h3><a href="https://maps.google.com/?q=London" target="_blank" rel="noreferrer" className="editorial-link label mt-6 inline-flex" data-cursor="DIRECTIONS">Find the Space</a></div>
+          <div><h3 className="label-micro text-bone-dim">The way in</h3>{siteConfig.directionsUrl ? <a href={siteConfig.directionsUrl} target="_blank" rel="noreferrer" className="editorial-link label mt-6 inline-flex" data-cursor="DIRECTIONS">Find the Space</a> : <p className="mt-6 text-bone-dim">Directions arrive with your appointment.</p>}</div>
         </div>
       </section>
     </main>

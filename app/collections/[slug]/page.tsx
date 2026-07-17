@@ -33,7 +33,7 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
 
   return (
     <main id="main-content">
-      <section className="lighting-well page-gutter mx-auto flex min-h-[100svh] max-w-content items-end pb-[16vh] pt-32">
+      <section className="lighting-well page-gutter relative mx-auto flex min-h-[100svh] max-w-content items-end pb-[16vh] pt-32">
         <div className="max-w-5xl">
           <SectionLabel>Room {collection.index} / 03</SectionLabel>
           <h1 className="text-monument mt-8">{collection.name}</h1>

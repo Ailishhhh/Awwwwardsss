@@ -19,7 +19,7 @@ export function PieceCard({ product, className = "", priority = false }: { produ
             <h2 className="label text-bone">{product.name}</h2>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-bone-dim/70">{product.intent}</p>
           </div>
-          <p className="label-micro shrink-0 text-bone-dim/60">{product.priceLabel}</p>
+          <p className="label-micro shrink-0 text-bone-dim">{product.priceLabel}</p>
         </div>
       </Link>
     </article>

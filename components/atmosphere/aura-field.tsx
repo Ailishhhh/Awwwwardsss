@@ -27,7 +27,7 @@ function Dust() {
 
 export default function AuraField() {
   return (
-    <Canvas dpr={[1, 1.25]} camera={{ position: [0, 0, 3], fov: 48 }} frameloop="always" gl={{ alpha: true, antialias: false, powerPreference: "low-power" }}>
+    <Canvas dpr={[1, 1.25]} camera={{ position: [0, 0, 3], fov: 48 }} frameloop="demand" gl={{ alpha: true, antialias: false, powerPreference: "low-power" }}>
       <Dust />
     </Canvas>
   );

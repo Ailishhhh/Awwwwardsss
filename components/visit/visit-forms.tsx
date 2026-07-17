@@ -28,7 +28,7 @@ export function ConciergeForm() {
       <input id="concierge-email" name="email" type="email" required autoComplete="email" className="mt-5 w-full border-b border-concrete-700 bg-transparent py-4 text-body outline-none transition-colors focus:border-bone" placeholder="you@example.com" />
       <div className="mt-10 flex items-center gap-8">
         <button type="submit" disabled={state === "sending"} className="editorial-link label disabled:opacity-40" data-cursor="SEND">{state === "sending" ? "Sending" : "Send quietly"}</button>
-        <p className="label-micro text-bone-dim" aria-live="polite">{state === "sent" ? "Your note has been received." : state === "error" ? "The line is quiet. Write to concierge@infiniteaura.example." : ""}</p>
+        <p className="label-micro text-bone-dim" aria-live="polite">{state === "sent" ? "Your note has been received." : state === "error" ? "The line is quiet. Return to the Visit details." : ""}</p>
       </div>
     </form>
   );

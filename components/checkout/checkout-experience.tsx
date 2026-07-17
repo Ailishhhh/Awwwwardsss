@@ -31,6 +31,7 @@ export function CheckoutExperience() {
   const [lastFour, setLastFour] = useState("");
   const [order, setOrder] = useState<Order | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [orderError, setOrderError] = useState("");
   const activeIndex = stageOrder.indexOf(stage);
 
   function submitDelivery(event: React.FormEvent<HTMLFormElement>) {
@@ -55,6 +56,7 @@ export function CheckoutExperience() {
 
   async function confirm() {
     setSubmitting(true);
+    setOrderError("");
     const orderTotal = total;
     const response = await fetch("/api/orders", {
       method: "POST",
@@ -67,6 +69,8 @@ export function CheckoutExperience() {
       clearCart();
       setStage("confirmed");
       window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      setOrderError("The Passage is not connected yet. Your Bag remains exactly as it was.");
     }
     setSubmitting(false);
   }
@@ -162,6 +166,7 @@ export function CheckoutExperience() {
             <p className="text-body mx-auto mt-7 max-w-prose text-bone-dim">They will be received by {delivery?.name} through {delivery?.method.toLowerCase()}.</p>
             <div className="mx-auto mt-12 max-w-md border-y border-concrete-700 py-7"><div className="flex justify-between"><span className="label-micro text-bone-dim">The total</span><span className="label">£{total.toLocaleString("en-GB")}</span></div></div>
             <MagneticButton type="button" onClick={confirm} disabled={submitting} data-cursor="IT'S YOURS" className="mt-14 w-full max-w-xl disabled:opacity-40">{submitting ? "Receiving" : "It's Yours"}</MagneticButton>
+            <p className="label-micro mx-auto mt-6 min-h-4 max-w-xl text-bone-dim" role="status">{orderError}</p>
           </motion.section>
         ) : null}
       </AnimatePresence>

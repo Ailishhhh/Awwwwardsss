@@ -56,8 +56,8 @@ export default function VaultPage() {
                 <article className="grid grid-cols-[120px_1fr] gap-7 border-b border-concrete-700 pb-8 md:grid-cols-[180px_1fr]">
                   <ImageFrame src={piece.image} alt={`${piece.name}, owned piece`} className="aspect-[3/4]" sizes="180px" />
                   <div className="flex flex-col justify-between py-2">
-                    <div><h3 className="label">{piece.name}</h3><p className="label-micro mt-4 text-concrete-300">Received {index ? "12.09.2025" : "04.03.2026"} · IA-00{21 + index}</p></div>
-                    <Link href="#" className="label-micro focus-ring text-bone-dim">View order</Link>
+                    <div><h3 className="label">{piece.name}</h3><p className="label-micro mt-4 text-bone-dim">Received {index ? "12.09.2025" : "04.03.2026"} · IA-00{21 + index}</p></div>
+                    <button type="button" className="label-micro focus-ring w-fit text-bone-dim">View order</button>
                   </div>
                 </article>
               </Reveal>

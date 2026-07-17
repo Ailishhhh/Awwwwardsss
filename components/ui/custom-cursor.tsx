@@ -13,6 +13,7 @@ export function CustomCursor() {
 
   useEffect(() => {
     if (!window.matchMedia("(pointer: fine)").matches) return;
+    document.documentElement.classList.add("cursor-enhanced");
     const move = (event: PointerEvent) => {
       x.set(event.clientX);
       y.set(event.clientY);
@@ -21,7 +22,10 @@ export function CustomCursor() {
       setLabel(target?.dataset.cursor ?? "");
     };
     window.addEventListener("pointermove", move, { passive: true });
-    return () => window.removeEventListener("pointermove", move);
+    return () => {
+      document.documentElement.classList.remove("cursor-enhanced");
+      window.removeEventListener("pointermove", move);
+    };
   }, [x, y]);
 
   return (

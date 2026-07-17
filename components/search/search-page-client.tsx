@@ -25,7 +25,6 @@ export function SearchPageClient() {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               autoComplete="off"
-              autoFocus
               placeholder="What are you looking for"
               className="w-full border-b border-concrete-700 bg-transparent py-6 text-[clamp(2.25rem,6vw,5.5rem)] leading-none tracking-[-0.03em] text-bone outline-none placeholder:text-bone-dim/30 focus:border-bone"
             />
